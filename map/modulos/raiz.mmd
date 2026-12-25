@@ -1,0 +1,21 @@
+flowchart TD
+  subgraph modulo ["Módulo: raiz"]
+    n_db_mjs["db.mjs (3L)"]
+    n_sistema_mjs["sistema.mjs (3L)"]
+    n_vigia_mjs["vigia.mjs (434L)<br/>Funciones: anonima L39 · recortar · leerUltimasLineas · avisar · reportarEstado · leerErrores"]
+    n_visitas_mjs["visitas.mjs (3L)"]
+  end
+  n_src_db_mjs(["Dep: src db.mjs"])
+  n_vigia_mjs --> n_src_db_mjs
+  n_src_visitas_mjs(["Dep: src visitas.mjs"])
+  n_vigia_mjs --> n_src_visitas_mjs
+  n_src_sistema_mjs(["Dep: src sistema.mjs"])
+  n_vigia_mjs --> n_src_sistema_mjs
+  n_src_acciones_mjs(["Dep: src acciones.mjs"])
+  n_vigia_mjs --> n_src_acciones_mjs
+  n_src_config_mjs(["Dep: src config.mjs"])
+  n_vigia_mjs --> n_src_config_mjs
+  n_src_puente_mjs(["Dep: src puente.mjs"])
+  n_vigia_mjs --> n_src_puente_mjs
+  n_src_voz_mjs(["Dep: src voz.mjs"])
+  n_vigia_mjs --> n_src_voz_mjs

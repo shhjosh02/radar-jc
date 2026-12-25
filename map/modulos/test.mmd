@@ -1,0 +1,12 @@
+flowchart TD
+  subgraph modulo ["Módulo: test"]
+    n_test_radar_test_mjs["radar.test.mjs (131L)<br/>Funciones: anonima L33 · anonima L51 · anonima L70 · anonima L82 · anonima L83 · anonima L91"]
+  end
+  n_src_acciones_mjs(["Dep: src acciones.mjs"])
+  n_test_radar_test_mjs --> n_src_acciones_mjs
+  n_src_graficas_mjs(["Dep: src graficas.mjs"])
+  n_test_radar_test_mjs --> n_src_graficas_mjs
+  n_src_visitas_mjs(["Dep: src visitas.mjs"])
+  n_test_radar_test_mjs --> n_src_visitas_mjs
+  n_src_puente_mjs(["Dep: src puente.mjs"])
+  n_test_radar_test_mjs --> n_src_puente_mjs

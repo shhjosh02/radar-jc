@@ -1,0 +1,32 @@
+flowchart TD
+  subgraph modulo ["Módulo: src"]
+    n_src_acciones_mjs["acciones.mjs (215L)<br/>Funciones: anonima L40 · anonima L41 · normalizar · clasificarVoz · textoListaSeguimientos · anonima L61"]
+    n_src_config_mjs["config.mjs (72L)<br/>Funciones: parseEnv · leerEnv · leerClientes · cargarConfig"]
+    n_src_db_mjs["db.mjs (238L)<br/>Funciones: initDb · db · listarDemos · asegurarDemo · toggleDemo · desactivarDemo"]
+    n_src_graficas_mjs["graficas.mjs (87L)<br/>Funciones: opcionesBase · configRanking · anonima L26 · anonima L27 · configServidor · anonima L32"]
+    n_src_puente_mjs["puente.mjs (164L)<br/>Funciones: validarToken · esObjeto · valorNumero · anonima L19 · validarPayload · validarEscarabajo"]
+    n_src_sistema_mjs["sistema.mjs (302L)<br/>Funciones: explicarCodigo · anonima L40 · horaLima · anonima L59 · medirVps · anonima L66"]
+    n_src_visitas_mjs["visitas.mjs (178L)<br/>Funciones: analizarLineaNginx · detectarPatronAtaque · anonima L31 · decodeSafe · describirAgente · slugDesdeRuta"]
+    n_src_voz_mjs["voz.mjs (64L)<br/>Funciones: descargarAudio · transcribir · textoOpciones · enviarResultado · procesarNotaVoz"]
+  end
+  n_src_acciones_mjs --> n_src_db_mjs
+  n_src_acciones_mjs --> n_src_sistema_mjs
+  n_src_acciones_mjs --> n_src_graficas_mjs
+  n_test_radar_test_mjs(["Caller: test radar.test.mjs"])
+  n_test_radar_test_mjs -.-> n_src_acciones_mjs
+  n_vigia_mjs(["Caller: vigia.mjs"])
+  n_vigia_mjs -.-> n_src_acciones_mjs
+  n_vigia_mjs -.-> n_src_config_mjs
+  n_vigia_mjs -.-> n_src_db_mjs
+  n_src_graficas_mjs --> n_src_db_mjs
+  n_test_radar_test_mjs -.-> n_src_graficas_mjs
+  n_test_radar_test_mjs -.-> n_src_puente_mjs
+  n_vigia_mjs -.-> n_src_puente_mjs
+  n_src_sistema_mjs --> n_src_db_mjs
+  n_vigia_mjs -.-> n_src_sistema_mjs
+  n_src_visitas_mjs --> n_src_db_mjs
+  n_src_visitas_mjs --> n_src_sistema_mjs
+  n_test_radar_test_mjs -.-> n_src_visitas_mjs
+  n_vigia_mjs -.-> n_src_visitas_mjs
+  n_src_voz_mjs --> n_src_acciones_mjs
+  n_vigia_mjs -.-> n_src_voz_mjs

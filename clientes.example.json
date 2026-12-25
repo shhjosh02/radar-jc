@@ -1,0 +1,16 @@
+{
+  "servicio": {
+    "pm2Name": "clara-demo-router",
+    "publicBaseUrl": "https://demo.example.com",
+    "healthUrl": "https://demo.example.com/health",
+    "sslHost": "demo.example.com",
+    "qrPath": "/home/radar/clara/tmp/qr.png",
+    "errorLog": "/home/radar/.pm2/logs/clara-error.log",
+    "outLog": "/home/radar/.pm2/logs/clara-out.log"
+  },
+  "nginxAccessLog": "/var/log/nginx/access.log",
+  "ignoredIps": [
+    "127.0.0.1",
+    "::1"
+  ]
+}
